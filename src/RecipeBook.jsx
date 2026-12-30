@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 // ---------------------------------------------------------------------------
 // CONFIG — edit this block to rebrand the app. Nothing below needs changing.
@@ -30,6 +30,7 @@ const recipes = [
     level: "Easy",
     time: "15 min",
     emoji: "🍅",
+    contains: [{ id: "gluten" }],
     description: "Grilled bread with fresh tomato, garlic and basil. The perfect starter.",
     ingredients: [
       { amount: 10, unit: "slices", name: "thick rustic bread (ciabatta or pane toscano)" },
@@ -55,6 +56,7 @@ const recipes = [
     level: "Easy",
     time: "25 min",
     emoji: "🌭",
+    contains: [{ id: "gluten" }, { id: "dairy" }, { id: "sulphites", note: "from the wine" }],
     description: "Umbrian sausage and cream pasta. The sauce cooks in the time the pasta boils — nothing else on this list tastes like it.",
     ingredients: [
       { amount: 500, unit: "g", name: "penne or rigatoni" },
@@ -83,6 +85,7 @@ const recipes = [
     level: "Easy",
     time: "25 min",
     emoji: "🐟",
+    contains: [{ id: "fish" }, { id: "soy" }, { id: "gluten", note: "from the soy sauce" }, { id: "sesame" }],
     description: "Pan-seared salmon with a sticky sweet-savoury glaze. Not Italian at all — but quick, and a break from pasta.",
     ingredients: [
       { amount: 5, name: "salmon fillets (skin-on)" },
@@ -112,6 +115,7 @@ const recipes = [
     level: "Intermediate",
     time: "25 min",
     emoji: "🍖",
+    contains: [{ id: "gluten" }, { id: "dairy" }, { id: "sulphites", note: "from the wine" }],
     description: "Veal with prosciutto and sage, pan-seared in butter and wine. The name means 'jumps in the mouth' — 20 minutes, tastes like a restaurant.",
     ingredients: [
       { amount: 10, name: "thin veal or chicken escalopes" },
@@ -139,6 +143,7 @@ const recipes = [
     level: "Challenging",
     time: "3 hrs",
     emoji: "🍝",
+    contains: [{ id: "gluten" }, { id: "dairy" }, { id: "egg" }, { id: "celery" }, { id: "sulphites", note: "from the wine" }],
     description: "Slow ragù, proper béchamel, layered and baked. Classic, or the Bologna original with green spinach sheets and a white-wine ragù — homemade pasta or dried sheets either way.",
     variants: [
       { options: [
@@ -213,6 +218,7 @@ const recipes = [
     level: "Challenging",
     time: "45 min + 24 hr rise",
     emoji: "🍕",
+    contains: [{ id: "gluten" }, { id: "dairy" }],
     description: "Neapolitan-style pizza — homemade dough or a shop-bought shortcut — with a variety topping guide for the group.",
     variants: [
       { id: "own", label: "Homemade dough" },
@@ -262,6 +268,7 @@ const recipes = [
     level: "Easy",
     time: "50 min",
     emoji: "🍫",
+    contains: [{ id: "gluten" }, { id: "dairy" }, { id: "egg" }, { id: "soy", note: "often in white chocolate, check the label", maybe: true, only: ["white"] }],
     description: "Classic fudgy cocoa brownies, with or without white chocolate chunks through the middle and on top.",
     variants: [
       { id: "white", label: "White chocolate" },
@@ -297,6 +304,7 @@ const recipes = [
     level: "Intermediate",
     time: "2 days · 1 hr hands-on",
     emoji: "🍪",
+    contains: [{ id: "nuts", note: "almonds" }, { id: "egg" }, { id: "gluten", note: "sometimes in amaretti, check the label", maybe: true, only: ["amaretti"] }],
     description: "Chewy, crackled Sienese almond biscuits. Pure almond, no citrus. Makes about 50 — start two days ahead.",
     variants: [
       { id: "pure", label: "Pure almond" },
@@ -336,6 +344,7 @@ const recipes = [
     level: "Easy",
     time: "20 min",
     emoji: "🥓",
+    contains: [{ id: "gluten" }, { id: "dairy" }, { id: "egg" }],
     description: "The Roman original: guanciale, pecorino, egg and pepper. No cream, no garlic, no onion.",
     variants: [
       { id: "whole", label: "Whole eggs" },
@@ -359,6 +368,38 @@ const recipes = [
       { title: "Combine off the heat", content: "Put the guanciale pan back on low with a splash of pasta water. Add the drained pasta and toss 1 min. Now take the pan off the heat and wait 30 seconds — then pour in the egg mix and toss fast, adding pasta water a spoonful at a time until glossy and creamy. Serve with the rest of the pepper and extra pecorino." },
     ],
     tip: "Scrambled egg means the pan was too hot — the heat must be off before the eggs go in. Yolks give a richer, silkier sauce; whole eggs are lighter and more forgiving. Pancetta works if you can't find guanciale, but guanciale is what makes it Roman."
+  },
+  {
+    id: 10,
+    name: "Ginger-Caramel Bananas with Vanilla Ice Cream",
+    course: "dessert",
+    cuisine: "Asian",
+    level: "Easy",
+    time: "20 min",
+    emoji: "🍌",
+    description: "Pan-fried bananas in a coconut-ginger caramel, over vanilla ice cream.",
+    contains: [{ id: "dairy" }, { id: "nuts", note: "only if used as a topping", maybe: true }],
+    ingredients: [
+      { amount: 5, name: "firm bananas" },
+      { amount: 50, unit: "g", name: "butter" },
+      { amount: 75, unit: "g", name: "brown sugar" },
+      { amount: 0.9375, unit: "tbsp", name: "fresh ginger, grated" },
+      { amount: 93.75, unit: "ml", name: "coconut milk or cream" },
+      { amount: 1, unit: "pinch", name: "salt" },
+      { amount: 0.625, name: "lime, juiced" },
+      { amount: 625, unit: "ml", name: "vanilla ice cream" },
+      { name: "toasted nuts or coconut flakes (optional)" },
+    ],
+    steps: [
+      { title: "Prep the bananas", content: "Peel {i:0} and halve them lengthwise. Cut crosswise too if they are too long for the pan." },
+      { title: "Start the caramel", content: "Melt {i:1}, {i:2} and {i:3} in a wide frying pan over medium heat until bubbling, 2–3 min." },
+      { title: "Add coconut milk", content: "Stir in {i:4} and {i:5}. Simmer until the sauce coats a spoon, 2–5 min. Careful: hot caramel burns badly." },
+      { title: "Cook the bananas", content: "Lay in 4–6 banana pieces, cut side down. Cook 1 min, flip gently, then cook 1 min more, until golden, glossy and just soft." },
+      { title: "Repeat", content: "Move to a plate and repeat with the rest. If the sauce gets too thick, add a splash of coconut milk." },
+      { title: "Add lime", content: "Take the pan off the heat and stir in {i:6}." },
+      { title: "Serve", content: "Divide the bananas between bowls, 1 whole banana each. Add {i:7}, spoon over the hot sauce and top with {i:8}." },
+    ],
+    tip: "Make the sauce (steps 2–3) ahead and reheat, but cook the bananas right before serving. If they start losing their shape, take them out right away. Sauce too thin? Take the bananas out and simmer it alone 3–5 min; it also thickens as it cools. Still thin: mix 1 tsp cornstarch with 1 tbsp cold water, stir in and bubble 1 min. Greasy or separated? Off the heat, whisk in 1 tbsp warm water. White sugar works too, with less caramel flavour."
   }
 ];
 
@@ -385,6 +426,11 @@ const SHOPPING_TERMS = [
   { m: /sesame seeds/i, it: "semi di sesamo" },
   { m: /spring onion/i, it: "cipollotto" },
   { m: /ginger/i, it: "zenzero", note: "Fresh root is in the fruit and veg section, usually near the garlic." },
+  { m: /banana/i, it: "banane" },
+  { m: /brown sugar/i, it: "zucchero di canna" },
+  { m: /coconut milk/i, it: "latte di cocco", note: "The tinned cooking kind, usually in the 'etnico' aisle. Not the coconut drink sold next to the plant milks." },
+  { m: /vanilla ice cream/i, it: "gelato alla vaniglia" },
+  { m: /coconut flakes/i, it: "frutta secca tostata / cocco in scaglie" },
   { m: /honey/i, it: "miele" },
   { m: /lime juice|lime/i, it: "lime" },
   { m: /panna fresca/i, it: "panna fresca", note: "Fridge section. Want ~35% fat, non zuccherata (unsweetened). 'Panna da cucina' is the shelf-stable UHT version and also works. British-style double cream doesn't exist here." },
@@ -454,6 +500,26 @@ const levelColors = {
   Challenging: { bg: "#fce4ec", text: "#880e4f", dot: "#e91e63" },
 };
 
+const sesameIcon = (
+  <svg width="18" height="18" viewBox="0 0 18 18" fill="#b8860b" aria-hidden="true">
+    <ellipse cx="5" cy="6" rx="2" ry="3.2" transform="rotate(-30 5 6)" />
+    <ellipse cx="12.5" cy="5.5" rx="2" ry="3.2" transform="rotate(25 12.5 5.5)" />
+    <ellipse cx="9" cy="13" rx="2" ry="3.2" transform="rotate(70 9 13)" />
+  </svg>
+);
+
+const ALLERGENS = {
+  gluten: { label: "Gluten", icon: "🌾", color: "#d9892b", bg: "#fdf0dc" },
+  dairy: { label: "Dairy", icon: "🥛", color: "#4a90c2", bg: "#e6f1f9" },
+  egg: { label: "Egg", icon: "🥚", color: "#d9a520", bg: "#fdf6dc" },
+  fish: { label: "Fish", icon: "🐟", color: "#2f6fa8", bg: "#e2edf7" },
+  soy: { label: "Soy", icon: "🫘", color: "#5b9a4a", bg: "#eaf5e6" },
+  sesame: { label: "Sesame", icon: sesameIcon, color: "#b8a06a", bg: "#f8f3e4" },
+  nuts: { label: "Nuts", icon: "🌰", color: "#a0522d", bg: "#f7e9e1" },
+  celery: { label: "Celery", icon: "🥬", color: "#7cb342", bg: "#f0f8e6" },
+  sulphites: { label: "Sulphites", icon: "🍷", color: "#8e3a6b", bg: "#f6e6ef" },
+};
+
 // Recipes without `course` count as mains.
 const COURSES = [
   { id: "main", label: "Mains" },
@@ -470,6 +536,58 @@ function variantGroups(recipe) {
 function inVariant(item, groups, chosen) {
   return !item.only || groups.every((opts, g) =>
     !opts.some(o => item.only.includes(o.id)) || item.only.includes(chosen[g]));
+}
+
+function AllergenIcons({ items }) {
+  const [open, setOpen] = useState(null);
+
+  useEffect(() => {
+    if (open === null) return;
+    const close = () => setOpen(null);
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, [open]);
+
+  const active = items[open];
+  return (
+    <div style={{ position: "relative", display: "flex", gap: 8, marginTop: 12 }}>
+      {items.map((item, i) => {
+        const a = ALLERGENS[item.id];
+        return (
+          <button
+            key={item.id}
+            aria-label={`Contains ${a.label}${item.note ? `, ${item.note}` : ""}`}
+            onPointerEnter={e => e.pointerType === "mouse" && setOpen(i)}
+            onPointerLeave={e => e.pointerType === "mouse" && setOpen(null)}
+            onFocus={() => setOpen(i)}
+            onBlur={() => setOpen(null)}
+            onClick={() => setOpen(i)}
+            style={{
+              width: 36, height: 36, padding: 0, borderRadius: "50%",
+              display: "flex", alignItems: "center", justifyContent: "center",
+              background: a.bg,
+              border: `2px ${item.maybe ? "dashed" : "solid"} ${a.color}`,
+              boxShadow: open === i ? `0 0 0 2px ${a.color}55` : "none",
+              fontSize: 17, lineHeight: 1, cursor: "pointer",
+            }}
+          >{a.icon}</button>
+        );
+      })}
+      {active && (
+        <div role="tooltip" style={{
+          position: "absolute", top: "calc(100% + 8px)", zIndex: 10,
+          left: `min(${open * 44}px, calc(100% - 200px))`,
+          width: 200, boxSizing: "border-box", padding: "8px 12px",
+          background: "#fff", color: "#3a2a10", border: "1px solid #c8922a", borderRadius: 8,
+          fontFamily: "sans-serif", fontSize: 13, lineHeight: 1.4,
+          boxShadow: "0 4px 16px rgba(26,16,8,0.25)", pointerEvents: "none",
+        }}>
+          <strong>{ALLERGENS[active.id].label}</strong>
+          {active.note && <div>{active.note}</div>}
+        </div>
+      )}
+    </div>
+  );
 }
 
 export default function RecipeBook() {
@@ -661,6 +779,10 @@ export default function RecipeBook() {
             <div style={{ color: "#8b6914", fontSize: 14, fontFamily: "sans-serif" }}>
               ⏱ {time}
             </div>
+            <AllergenIcons
+              key={`${recipe.id}-${chosen.join()}`}
+              items={recipe.contains.filter(c => inVariant(c, groups, chosen))}
+            />
           </div>
 
           {/* Variant switcher */}
