@@ -378,7 +378,11 @@ const recipes = [
     time: "20 min",
     emoji: "🍌",
     description: "Pan-fried bananas in a coconut-ginger caramel, over vanilla ice cream.",
-    contains: [{ id: "dairy" }, { id: "nuts", note: "only if used as a topping", maybe: true }],
+    contains: [
+      { id: "dairy" },
+      { id: "egg", note: "often in vanilla ice cream, check the label", maybe: true },
+      { id: "nuts", note: "only if used as a topping", maybe: true },
+    ],
     ingredients: [
       { amount: 5, name: "firm bananas" },
       { amount: 50, unit: "g", name: "butter" },
